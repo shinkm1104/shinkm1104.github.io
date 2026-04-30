@@ -16,13 +16,13 @@ function HomepageHeader() {
           {siteConfig.title}
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
-        <div className={styles.buttons}>
-          <Link
+        {/* <div className={styles.buttons}> */}
+          {/* <Link
             className="button button--secondary button--lg"
-            to="/docs/intro">
+            to="/docs/coding-test">
             Docusaurus Tutorial - 5min ⏱️
-          </Link>
-        </div>
+          </Link> */}
+        {/* </div> */}
       </div>
     </header>
   );

@@ -1,49 +1,57 @@
 import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
 const FeatureList = [
   {
-    title: 'Easy to Use',
+    title: '코딩테스트',
+    link: '/docs/coding-test',
     Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        알고리즘 문제 풀이를 유형별로 정리합니다. DP, BFS/DFS, 그래프,
+        그리디, 이분탐색과 풀이 중 반복한 실수를 기록합니다.
       </>
     ),
   },
   {
-    title: 'Focus on What Matters',
+    title: '학습노트',
+    link: '/docs/learning-notes',
     Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        Python, Node.js, PyTorch, Computer Vision, Git/Linux, Docker 등
+        개발과 연구에 필요한 내용을 정리합니다.
       </>
     ),
   },
   {
-    title: 'Powered by React',
+    title: '프로젝트',
+    link: '/docs/projects',
     Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        진행한 프로젝트의 문제 상황, 맡은 역할, 구현 과정, 결과와 배운 점을
+        정리합니다.
       </>
     ),
   },
 ];
 
-function Feature({Svg, title, description}) {
+function Feature({Svg, title, description, link}) {
   return (
     <div className={clsx('col col--4')}>
       <div className="text--center">
         <Svg className={styles.featureSvg} role="img" />
       </div>
+
       <div className="text--center padding-horiz--md">
         <Heading as="h3">{title}</Heading>
         <p>{description}</p>
+        <p>
+          <Link to={link}>바로가기 →</Link>
+        </p>
       </div>
     </div>
   );
