@@ -63,9 +63,9 @@ const config = {
       },
 
       navbar: {
-        title: '경민\'s blog',
+        title: '경민\'s Blog',
         logo: {
-          alt: 'Kyoungmin Archive Logo',
+          alt: 'Kyoungmin Blog Logo',
           src: 'img/logo.svg',
         },
         items: [
@@ -82,6 +82,11 @@ const config = {
           {
             to: '/docs/projects',
             label: '프로젝트',
+            position: 'left',
+          },
+          {
+            to: '/docs/blog-management',
+            label: '블로그관리',
             position: 'left',
           },
           {
@@ -110,6 +115,10 @@ const config = {
                 label: '프로젝트',
                 to: '/docs/projects',
               },
+              {
+                label: '블로그관리',
+                to: '/docs/blog-management',
+              },
             ],
           },
           {
@@ -122,7 +131,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Kyoungmin Archive.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Kyoungmin Blog.`,
       },
 
       prism: {

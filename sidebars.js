@@ -48,6 +48,19 @@ const sidebars = {
         'projects/personal-projects/overview',
       ],
     },
+    {
+      type: 'category',
+      label: '블로그관리',
+      link: {
+        type: 'doc',
+        id: 'blog-management/intro',
+      },
+      items: [
+        'blog-management/docusaurus/add-docs-guide',
+        'blog-management/docusaurus/docusaurus-commands'
+        // 'blog-management/docusaurus/overview',
+      ],
+    },
   ],
 };
 
