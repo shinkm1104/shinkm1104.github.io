@@ -3,21 +3,6 @@ const sidebars = {
   docsSidebar: [
     {
       type: 'category',
-      label: '프로젝트',
-      link: {
-        type: 'doc',
-        id: 'projects/intro',
-      },
-      items: [
-        'projects/rs-cd-thesis/overview',
-        'projects/survivor-rl-qa/overview',
-        'projects/vfx-pipeline/overview',
-        'projects/nasa-space-apps/overview',
-        'projects/personal-projects/overview',
-      ],
-    },
-    {
-      type: 'category',
       label: '코딩테스트',
       link: {
         type: 'doc',
@@ -47,6 +32,20 @@ const sidebars = {
         'learning-notes/docker/overview',
         'learning-notes/paper-review/overview',
         'learning-notes/troubleshooting/overview',
+      ],
+    },
+    {
+      type: 'category',
+      label: '프로젝트',
+      link: {
+        type: 'doc',
+        id: 'projects/intro',
+      },
+      items: [
+        'projects/vfx-pipeline/overview',
+        'projects/rs-cd-thesis/overview',
+        'projects/nasa-space-apps/overview',
+        'projects/personal-projects/overview',
       ],
     },
     {

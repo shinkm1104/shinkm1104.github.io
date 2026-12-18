@@ -1,18 +1,41 @@
+import clsx from 'clsx';
+import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import Heading from '@theme/Heading';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
+
+import Heading from '@theme/Heading';
 import styles from './index.module.css';
 
+function HomepageHeader() {
+  const {siteConfig} = useDocusaurusContext();
+  return (
+    <header className={clsx('hero hero--primary', styles.heroBanner)}>
+      <div className="container">
+        <Heading as="h1" className="hero__title">
+          {siteConfig.title}
+        </Heading>
+        <p className="hero__subtitle">{siteConfig.tagline}</p>
+        {/* <div className={styles.buttons}> */}
+          {/* <Link
+            className="button button--secondary button--lg"
+            to="/docs/coding-test">
+            Docusaurus Tutorial - 5min ⏱️
+          </Link> */}
+        {/* </div> */}
+      </div>
+    </header>
+  );
+}
+
 export default function Home() {
+  const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
-      title="연구 포트폴리오"
-      description="신경민의 위성영상 변화탐지 연구와 생존 게임 강화학습 실험을 소개합니다.">
-      <main className={styles.home}>
-        <header className={styles.intro}>
-          <Heading as="h1">신경민 <span>AI Researcher</span></Heading>
-          <p>위성영상에서 어떤 차이를 걸러낼지, 게임 속 에이전트에 어떤 정보를 줄지 실험합니다.</p>
-        </header>
+      title={`Hello from ${siteConfig.title}`}
+      description="Description will go into a meta tag in <head />">
+      <HomepageHeader />
+      <main>
         <HomepageFeatures />
       </main>
     </Layout>

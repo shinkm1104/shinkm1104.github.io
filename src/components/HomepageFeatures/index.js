@@ -1,76 +1,72 @@
+import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
-import masks from '@site/docs/projects/rs-cd-thesis/ablation.png';
 import styles from './styles.module.css';
 
-const policies = [
-  ['무작위 이동', 52],
-  ['기본 Q-learning', 90],
-  ['기본 + 구슬 방향', 86],
-  ['기본 + 두 번째 적 방향', 95],
-  ['규칙 기반 봇', 203],
+const FeatureList = [
+  {
+    title: '코딩테스트',
+    link: '/docs/coding-test',
+    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
+    description: (
+      <>
+        알고리즘 문제 풀이를 유형별로 정리합니다. DP, BFS/DFS, 그래프,
+        그리디, 이분탐색과 풀이 중 반복한 실수를 기록합니다.
+      </>
+    ),
+  },
+  {
+    title: '학습노트',
+    link: '/docs/learning-notes',
+    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
+    description: (
+      <>
+        Python, Node.js, PyTorch, Computer Vision, Git/Linux, Docker 등
+        개발과 연구에 필요한 내용을 정리합니다.
+      </>
+    ),
+  },
+  {
+    title: '프로젝트',
+    link: '/docs/projects',
+    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
+    description: (
+      <>
+        진행한 프로젝트의 문제 상황, 맡은 역할, 구현 과정, 결과와 배운 점을
+        정리합니다.
+      </>
+    ),
+  },
 ];
 
-function SurvivalChart() {
+function Feature({Svg, title, description, link}) {
   return (
-    <figure className={styles.chart}>
-      <figcaption>이동 정책별 평균 생존 시간</figcaption>
-      <ul>
-        {policies.map(([policy, seconds]) => (
-          <li key={policy}>
-            <span>{policy}</span>
-            <span className={styles.track} aria-hidden="true">
-              <span style={{width: `${(seconds / 300) * 100}%`}} />
-            </span>
-            <strong>{seconds}초</strong>
-          </li>
-        ))}
-      </ul>
-      <small>마법사 4종 평균 · 한 판 최대 300초 · 최종 평가 시드 100개</small>
-    </figure>
-  );
-}
+    <div className={clsx('col col--4')}>
+      <div className="text--center">
+        <Svg className={styles.featureSvg} role="img" />
+      </div>
 
-function Predictions() {
-  return (
-    <figure>
-      <img className={styles.masks} src={masks} width="1112" height="514"
-        alt="세 장면의 변화 지도. 둘째와 셋째 장면에서 보정 전 흰색으로 표시됐던 오탐이 보정 후 사라졌다." />
-      <figcaption className={styles.labels}>
-        <span>시점 1</span><span>시점 2</span><span>정답</span>
-        <span>미보정</span><span>보정</span><span>줄어든 오탐</span>
-      </figcaption>
-    </figure>
+      <div className="text--center padding-horiz--md">
+        <Heading as="h3">{title}</Heading>
+        <p>{description}</p>
+        <p>
+          <Link to={link}>바로가기 →</Link>
+        </p>
+      </div>
+    </div>
   );
 }
 
 export default function HomepageFeatures() {
   return (
-    <>
-      <article className={styles.study}>
-        <div>
-          <div className={styles.field}>01 / 컴퓨터 비전 · 석사 연구</div>
-          <Heading as="h2">위성영상에서 실제 변화 가려내기</Heading>
-          <p>촬영 조건 때문에 생기는 오탐을 줄이려고 주파수 보정 모듈(AFM)을 설계했습니다. 두 영상을 비교하기 전에 보정하자 여섯 데이터셋의 평균 F1이 <strong>72.7%에서 77.5%로</strong> 올랐습니다.</p>
-          <div className={styles.links}>
-            <Link to="/docs/projects/rs-cd-thesis/overview">보정 방법과 예측 결과 <span aria-hidden="true">→</span></Link>
-            <Link href="https://doi.org/10.1007/s10044-026-01740-w">공저 논문 <span aria-hidden="true">↗</span></Link>
-          </div>
+    <section className={styles.features}>
+      <div className="container">
+        <div className="row">
+          {FeatureList.map((props, idx) => (
+            <Feature key={idx} {...props} />
+          ))}
         </div>
-        <Predictions />
-      </article>
-      <article className={styles.study}>
-        <div>
-          <div className={styles.field}>02 / 게임 AI · 강화학습</div>
-          <Heading as="h2">두 번째 적을 보면 더 오래 살아남을까?</Heading>
-          <p>직접 만든 Unity 게임에서 에이전트에 가장 가까운 적과 두 번째로 가까운 적의 방향을 함께 알려줬습니다. Q-learning의 평균 생존 시간은 <strong>90초에서 95초로</strong> 늘었지만, 마법사 네 명 중 두 명은 더 일찍 쓰러졌습니다.</p>
-          <div className={styles.links}>
-            <Link to="/docs/projects/survivor-rl-qa/overview">학습 조건과 캐릭터별 결과 <span aria-hidden="true">→</span></Link>
-            <Link href="https://github.com/shinkm1104/survivor-rl-qa">게임 코드 <span aria-hidden="true">↗</span></Link>
-          </div>
-        </div>
-        <SurvivalChart />
-      </article>
-    </>
+      </div>
+    </section>
   );
 }
