@@ -1,23 +1,30 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.home {
+  width: min(1140px, 90%);
+  margin: 0 auto;
+  word-break: keep-all;
+  letter-spacing: -0.02em;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.intro {
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
 }
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.intro h1 {
+  font-size: clamp(2.15rem, 4.3vw, 3.45rem);
+  letter-spacing: -0.05em;
+  margin-bottom: 0.8rem;
+}
+
+.intro span {
+  font-size: 0.52em;
+  letter-spacing: -0.035em;
+  color: var(--portfolio-muted);
+  font-weight: 500;
+}
+
+.intro p {
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  color: var(--portfolio-muted);
+  text-wrap: pretty;
+  margin: 0;
 }
